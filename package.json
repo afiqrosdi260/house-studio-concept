@@ -1,0 +1,20 @@
+{
+  "name": "house-studio-concept",
+  "version": "1.0.0",
+  "private": true,
+  "description": "An interactive portfolio concept set in a cutaway house",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "test": "npm run build && node --test tests/archive.test.cjs",
+    "test:browser": "npm run build && node tests/browser.cjs && node tests/shortcuts.cjs",
+    "model": "node tools/model.cjs",
+    "preview": "node tools/preview.cjs",
+    "pages": "node build.cjs --pages"
+  },
+  "devDependencies": {
+    "playwright-core": "1.66.0"
+  }
+}

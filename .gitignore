@@ -1,1 +1,7 @@
-index.html
+node_modules/
+/index.html
+*.blend[0-9]*
+blender/house.gz
+blender/shade.webp
+blender/renders/
+test-results/

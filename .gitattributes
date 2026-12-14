@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.webp binary
+*.blend binary
+*.gz binary
+docs/index.html -diff linguist-generated=true
+three.cjs -diff linguist-vendored=true

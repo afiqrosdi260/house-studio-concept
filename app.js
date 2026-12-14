@@ -7,6 +7,7 @@ const header=`<header>${link('home',logo+'House Studio','brand')}<nav>${link('pr
 const resume=profile.resume?`<a href="${profile.resume}" download>Resume ↓</a>`:link('resume','Resume ↗')
 const topbar=(left=link('explore','← House'),right=resume)=>`<header>${left}${right}</header>`
 let route='',slide=0
+const entries=items=>items.map(([title,line])=>`<strong>${title}</strong><p>${line}</p>`).join('')
 function render(){
  menu.close()
  let [id,num]=location.hash.slice(1).split('/')
@@ -17,7 +18,7 @@ function render(){
  switch(route){
  case 'home':case 'explore':{
  const ex=route==='explore'
- body=header+`<section class="stage">${ex?'':`<article><strong>Hello, I’m ${profile.name}</strong><h1>Your <i>Role<span>.</span></i></h1><p>Write a short introduction to your work here.</p><div class="actions">${link('explore','Explore the house →','cta')}${link('projects','View work','under')}</div></article>`}
+ body=header+`<section class="stage">${ex?'':`<article><strong>Hello, I’m ${profile.name}</strong><h1>${content.title[0]} <i>${content.title[1]}<span>.</span></i></h1><p>${content.intro}</p><div class="actions">${link('explore','Explore the house →','cta')}${link('projects','View work','under')}</div></article>`}
 
  <div class="model" tabindex="0" role="group" aria-label="House. Arrow keys rotate. Shift and arrows pan. Plus and minus zoom."></div>
  <button class="skip">Skip →</button>
@@ -43,10 +44,10 @@ function render(){
  break
  case 'about':case 'experience':case 'resume':{
  const about=route==='about'
- body=topbar(undefined,route==='resume'?'<button onclick="print()">Print / Save PDF</button>':resume)+`<section class="reading"><div class="book">${about?`<article><img src="media/desk.webp" alt="My studio desk"><h2>My workspace</h2></article><article><h2>Hello, I’m ${profile.name}.</h2><p>Introduce yourself and the kind of work you enjoy.</p><p>Share a little about your background, your interests and how you approach a project.</p></article>`:`<article><h2>${route==='resume'?profile.name:'Experience'}</h2><strong>Your role · Company name</strong><p>Describe your responsibilities and a recent achievement.</p><strong>Previous role · Company name</strong><p>Summarize a previous position and what you learned.</p></article><article><h2>Toolkit</h2><strong>Skills</strong><p>List your main skills here.</p><strong>Tools</strong><p>Add the tools you use in your work.</p><strong>Education</strong><p>Degree or qualification · Institution name</p></article>`}</div>
+ body=topbar(undefined,route==='resume'?'<button onclick="print()">Print / Save PDF</button>':resume)+`<section class="reading"><div class="book">${about?`<article><img src="${files.desk}" alt="My studio desk"><h2>My workspace</h2></article><article><h2>Hello, I’m ${profile.name}.</h2>${content.about.map(line=>`<p>${line}</p>`).join('')}</article>`:`<article><h2>${route==='resume'?profile.name:'Experience'}</h2>${entries(content.experience)}</article><article><h2>Toolkit</h2>${entries(content.toolkit)}</article>`}</div>
  <div class="pager">${about?link('cover','← Cover'):link('about','← Intro')} ${about?'01 / 02':'02 / 02'} ${about?link('experience','Experience →'):link('projects','View work →')}</div></section>`;break}
  case 'contact':
- body=topbar()+`<section class="chapter"><h1>Get in touch<span>.</span></h1><p>Add a short message for people who want to work with you.</p>${profile.email?`<a class="cta" href="mailto:${profile.email}">Email me ↗</a><p>${profile.email} <button class="under" id="copy">Copy</button></p>`:'<p>your.name@example.com · Add your contact links here.</p>'}${['github','linkedin'].map((k,i)=>profile[k]?`<a class="under" href="${profile[k]}">${i?'LinkedIn':'GitHub'} ↗</a>`:'').join('')}${link('projects','View work →','under')}</section>`;break
+ body=topbar()+`<section class="chapter"><h1>Get in touch<span>.</span></h1><p>${content.contact}</p>${profile.email?`<a class="cta" href="mailto:${profile.email}">Email me ↗</a><p>${profile.email} <button class="under" id="copy">Copy</button></p>`:'<p>${content.contactHint}</p>'}${['github','linkedin'].map((k,i)=>profile[k]?`<a class="under" href="${profile[k]}">${i?'LinkedIn':'GitHub'} ↗</a>`:'').join('')}${link('projects','View work →','under')}</section>`;break
  default:location.replace('#home');return
  }
  if(['home','explore',...paths].includes(route))body+='<div class="splash">'+logo+'House Studio<progress aria-label="Loading house"></progress></div>'
@@ -62,7 +63,7 @@ function render(){
  if(route==='terminal')$('form').onsubmit=e=>{e.preventDefault();let cmd=$('input').value.trim().toLowerCase(),match=[...document.querySelectorAll('.term a')].find(a=>a.textContent===cmd);if(match)match.click();else $('output').textContent='Try work, about, lab, resume or contact.'}
  if($('#copy'))$('#copy').onclick=async e=>{let b=e.currentTarget;try{await navigator.clipboard.writeText(profile.email);b.textContent='✓ Copied'}catch{b.textContent='Select the address to copy'}}
 }
-function art(p){return `<img class="art" alt="" src="media/${p.image}.webp">`}
+function art(p){return `<img class="art" alt="" src="${files[p.image]}">`}
 
 function demo(){
  const docs=[['Transparent backgrounds',/transparent|transparency|png|background|alpha/,'Choose PNG and enable Transparent background.','For a transparent logo, select PNG and enable Transparent background.'],['Print exports',/print|pdf|press/,'Export a PDF with the fonts embedded.','For print, select PDF and embed the fonts.'],['Photo exports',/photo|jpeg|jpg/,'Use JPEG for photos with a solid background.','JPEG exports use a solid background.']]

@@ -6,6 +6,44 @@ const profile = {
   resume: ""
 }
 
+const content = {
+  "title": [
+    "Your",
+    "Role"
+  ],
+  "intro": "Write a short introduction to your work here.",
+  "about": [
+    "Introduce yourself and the kind of work you enjoy.",
+    "Share a little about your background, your interests and how you approach a project."
+  ],
+  "experience": [
+    [
+      "Your role · Company name",
+      "Describe your responsibilities and a recent achievement."
+    ],
+    [
+      "Previous role · Company name",
+      "Summarize a previous position and what you learned."
+    ]
+  ],
+  "toolkit": [
+    [
+      "Skills",
+      "List your main skills here."
+    ],
+    [
+      "Tools",
+      "Add the tools you use in your work."
+    ],
+    [
+      "Education",
+      "Degree or qualification · Institution name"
+    ]
+  ],
+  "contact": "Add a short message for people who want to work with you.",
+  "contactHint": "your.name@example.com · Add your contact links here."
+}
+
 const projects = ['One', 'Two', 'Three', 'Four'].map((number, i) => ({
   name: 'Project ' + number,
   type: i === 3 ? 'Interactive sample' : 'Project category',

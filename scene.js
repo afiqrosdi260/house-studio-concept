@@ -130,7 +130,7 @@ async function furnish(){
   c.strokeStyle='#cda568';c.lineWidth=3;c.strokeRect(42,32,728,936);c.strokeRect(50,40,712,920)
   c.fillStyle='#ffe4ab';c.textAlign='center';c.font='italic 124px Georgia';c.fillText('About me',400,268)
   c.drawImage(house.image,96,320,608,414)
-  c.font='30px Georgia';c.fillText('Y O U R   N A M E',400,836)
+  c.font='30px Georgia';c.fillText(profile.name.toUpperCase().split('').join(' '),400,836,630)
  })))
  const px=-1.02,py=-2.85
  function rounded(w,h,r){
@@ -146,7 +146,7 @@ async function furnish(){
   let grad=c.createLinearGradient(0,0,0,h);grad.addColorStop(0,'#12070022');grad.addColorStop(1,'#160c07fc');c.fillStyle=grad;c.fillRect(0,0,w,h)
   c.fillStyle='#150b07';c.beginPath();c.roundRect(225,22,210,44,22);c.fill()
   c.textAlign='center';c.fillStyle='#fff3df';c.font='italic 112px Georgia';c.fillText('Get in',330,760);c.fillText('touch',330,870)
-  c.font='29px Segoe UI';c.fillText('Y O U R   N A M E',330,1030);c.fillRect(220,1278,220,7)
+  c.font='29px Segoe UI';c.fillText(profile.name.toUpperCase().split('').join(' '),330,1030,540);c.fillRect(220,1278,220,7)
  })}),px,py,.779))
 }
 const ready=furnish()
