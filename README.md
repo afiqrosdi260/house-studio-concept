@@ -4,6 +4,12 @@ I built this interactive house as a portfolio idea. I changed my mind and chose 
 
 The name, work history, projects, education and contact information are placeholders.
 
+![Cutaway view of the 3D house with Work, About and Contact markers](docs/images/explore.webp)
+
+| Work | About | Contact |
+| :---: | :---: | :---: |
+| ![Workspace monitor with project shortcuts](docs/images/desk.webp) | ![About me book on the coffee table](docs/images/cover.webp) | ![Phone showing the contact screen](docs/images/phone.webp) |
+
 ## Run locally
 
 Run `node build.cjs` from this folder, then open `index.html` in a browser with WebGL 2. The build uses Node.js built-ins and the bundled Three.js library. The generated HTML works offline.
